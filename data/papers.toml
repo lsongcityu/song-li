@@ -1,0 +1,92 @@
+# Top to bottom within each group. Use the published title and a permanent URL.
+[[featured]]
+id = "hopper"
+title = "A high-payload robotic hopper powered by bidirectional thrusters"
+authors = "S. Li, S. Bai, R. Jia, Y. Cai, R. Ding, Y. Shi, F. Zhang and P. Chirarattananon"
+venue = "IEEE Transactions on Robotics · 2025"
+url = "https://doi.org/10.1109/TRO.2025.3600127"
+result = "The 220 g robot can hop with a 2 kg payload. It cleared a 0.6 m fence while carrying 1.5 kg."
+image = "leap.webp"
+alt = "A hopping robot clearing a fence"
+
+[[featured]]
+id = "unicore"
+title = "Reciprocal actuation core and modular robotic limbs for flying, swimming and running"
+authors = "S. Li*, F. Liu*, X. Dong*, J. Xiang, D. Li, P. Chirarattananon and Z. Tu"
+venue = "Communications Engineering · 2025"
+url = "https://doi.org/10.1038/s44172-025-00404-7"
+result = "UniCore uses the same drive with interchangeable wings, fins and legs."
+image = "uni.webp"
+alt = "UniCore drive with modular limbs"
+
+[[featured]]
+id = "airtwins"
+title = "AirTwins: Modular bi-copters capable of splitting from their combined quadcopter in midair"
+authors = "S. Li, F. Liu, Y. Gao, J. Xiang, Z. Tu and D. Li"
+venue = "IEEE Robotics and Automation Letters · 2023"
+url = "https://doi.org/10.1109/LRA.2023.3301776"
+result = "Separating in flight reduces the minimum gap width for passage by 58%."
+image = "gap.webp"
+alt = "AirTwins during a narrow-gap flight test"
+
+[[selected]]
+year = "2024"
+title = "Numerical comparison between symmetric and asymmetric flapping wing in tandem configuration"
+authors = "F. Liu*, S. Li*, J. Xiang, D. Li and Z. Tu"
+venue = "Physics of Fluids"
+
+[[selected]]
+year = "2023"
+title = "Design, modelling, and experimental validation of a self-rotating flapping wing rotorcraft with motor–spring resonance actuation system"
+authors = "F. Liu*, S. Li*, X. Dong, Z. Wang, J. Xiang, D. Li and Z. Tu"
+venue = "Bioinspiration & Biomimetics"
+
+[[additional]]
+year = "2026"
+title = "Compliant footpads enable terrain-adaptive hopping in a monopedal robot"
+authors = "J. Kledkruemas, S. Li, S. Bai and P. Chirarattananon"
+venue = "Advanced Intelligent Systems"
+
+[[additional]]
+year = "2026"
+title = "Parallel-elastic actuation with reactive latch elevates robotic hopping performance: Jump height and continuity"
+authors = "S. Bai, R. Ding, S. Li, R. Jia, R. Wang, Z. Zhang, F. Wang and P. Chirarattananon"
+venue = "IEEE Transactions on Robotics"
+
+[[additional]]
+year = "2026"
+title = "RESPLE2: Inertial-informed recursive non-uniform spline estimation for multi-sensor odometry with global refinement"
+authors = "Z. Cao, W. Talbot, S. Li, P. Chirarattananon, F. Gustafsson, M. Hutter and K. Li"
+venue = "arXiv preprint"
+url = "https://arxiv.org/abs/2610.37602"
+
+[[additional]]
+year = "2025"
+title = "An aerial robot passively transforming between hovering and forward flight via aerodynamically bistable structure"
+authors = "R. Jia, S. Bai, S. Li, F. Wang, H. Wang and P. Chirarattananon"
+venue = "IEEE/ASME Transactions on Mechatronics"
+url = "https://doi.org/10.1109/TMECH.2025.3590574"
+
+[[additional]]
+year = "2024"
+title = "Ceiling effect of flapping wing rotorcrafts to enable energy-efficient perching"
+authors = "F. Liu, S. Li, X. Dong, J. Xiang, D. Li and Z. Tu"
+venue = "Physics of Fluids"
+
+[[additional]]
+year = "2024"
+title = "A dragonfly-inspired flapping wing robot mimicking force vector control approach"
+authors = "F. Liu, S. Li, J. Xiang, D. Li and Z. Tu"
+venue = "IEEE ICRA"
+
+[[additional]]
+year = "2022"
+title = "Visual-inertial cross fusion: A fast and accurate state estimation framework for micro flapping wing rotors"
+authors = "X. Dong, Z. Wang, F. Liu, S. Li, F. Fei, D. Li and Z. Tu"
+venue = "Drones"
+
+[[additional]]
+year = "2022"
+title = "Liftoff of a motor-driven flapping wing rotorcraft with mechanically decoupled wings"
+authors = "F. Liu, S. Li, Z. Wang, X. Dong, D. Li and Z. Tu"
+venue = "IEEE ICRA"

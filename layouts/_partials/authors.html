@@ -1,0 +1,4 @@
+{{- $parts := split . "S. Li" -}}
+{{- range $index, $part := $parts -}}
+  {{- if $index -}}<strong>S. Li{{ if hasPrefix $part "*" }}*{{ end }}</strong>{{ strings.TrimPrefix "*" $part }}{{- else -}}{{ $part }}{{- end -}}
+{{- end -}}

@@ -1,0 +1,143 @@
+{{- $p := hugo.Data.profile -}}
+{{- $projects := hugo.Data.projects.projects -}}
+{{- $first := index $projects 0 -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ $p.intro }}">
+  {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#publications">Skip to publications</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="#research" aria-label="{{ $p.name }}, back to research">
+        <span class="mark-motion" aria-hidden="true">{{ readFile "static/assets/hop-intro.svg" | safeHTML }}</span>
+        <img class="mark-still" src="assets/hop.svg" alt="" width="148" height="60">
+      </a>
+      <nav aria-label="Main">
+        <a href="#research" aria-current="location">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#updates">Updates</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section id="research" aria-label="Featured research" aria-roledescription="carousel">
+      <div class="hero" data-index="0">
+        <div class="frames">
+          {{ range $i, $item := $projects }}
+          <div class="frame {{ .style }} {{ if eq $i 0 }}current{{ else if eq $i 1 }}after{{ else }}before{{ end }}" {{ if ne $i 0 }}aria-hidden="true"{{ end }}>
+            <img src="assets/{{ .image }}" {{ if eq $i 0 }}fetchpriority="high"{{ end }} alt="{{ .alt }}">
+          </div>
+          {{ end }}
+        </div>
+        <div class="intro">
+          <h1>{{ $p.name }}</h1>
+          <p class="degree">{{ $p.role }} at {{ $p.university }}</p>
+          <p class="mission">{{ $p.intro }}</p>
+        </div>
+        <div class="feature" aria-live="off" aria-atomic="true">
+          <span class="count">01 / {{ printf "%02d" (len $projects) }}</span>
+          <a href="#{{ $first.id }}"><strong>{{ $first.name }}</strong><span class="brief">{{ $first.caption }}</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="controls" role="group" aria-label="Slideshow controls">
+          <button aria-label="Previous project" class="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+          <button aria-label="Pause slideshow" class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauseIcon" d="M9 6v12M15 6v12"/><path class="resumeIcon" d="m7.5 5 11 7-11 7z"/></svg></button>
+          <button aria-label="Next project" class="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="chooser" role="group" aria-label="Choose a project">
+
+        {{ range $projects }}
+        <a class="pick" href="#{{ .id }}">
+          {{ partial (printf "%s.html" .id) . }}
+          <span><b>{{ .name }}</b><small>{{ .caption }}</small></span>
+        </a>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="split" id="publications" aria-labelledby="pubtitle">
+      <aside class="profile" aria-label="Academic profile">
+        <div class="profile-body">
+          <h2>Affiliations</h2>
+          <p><strong>{{ $p.role }}</strong><span class="department">{{ $p.department }}<br></span>{{ $p.university }}</p>
+          <p><strong>{{ $p.visiting_role }}</strong>{{ $p.host }}</p>
+          <div class="links"><a href="#cv">View CV ↓</a><a href="mailto:{{ $p.email }}">Email ↗</a></div>
+        </div>
+        {{ partial "barrier.html" . }}
+      </aside>
+      <div class="papers">
+        <div class="section-head"><h2 id="pubtitle">Selected publications</h2><a class="subtle" href="#more">More papers ↓</a></div>
+        {{ range hugo.Data.papers.featured }}
+        <article id="{{ .id }}">
+          <a href="{{ .url }}" class="thumb" aria-label="{{ .title }}"><img src="assets/{{ .image }}" alt="{{ .alt }}"></a>
+          <div>
+            <p class="venue">{{ .venue }}</p>
+            <h3><a href="{{ .url }}">{{ .title }} <span>↗</span></a></h3>
+            <p class="authors">{{ partial "authors.html" .authors }}</p>
+            <p class="result">{{ .result }}</p>
+          </div>
+        </article>
+        {{ end }}
+        <p class="note">* Equal contribution</p>
+      </div>
+    </section>
+
+    <section class="split more" id="more" aria-labelledby="moretitle">
+      <h2 id="moretitle">More papers</h2>
+      <div class="other">
+        {{ range hugo.Data.papers.selected }}{{ partial "paper.html" . }}{{ end }}
+        {{ with hugo.Data.papers.additional }}
+        <details>
+          <summary>Additional publications and preprints</summary>
+          {{ range . }}{{ partial "paper.html" . }}{{ end }}
+        </details>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="split updates" id="updates" aria-labelledby="newstitle">
+      <h2 id="newstitle">Updates</h2>
+      <div>
+        {{ range hugo.Data.updates.updates }}
+        <div class="line">
+          <time datetime="{{ .month }}">{{ time.Format "Jan 2006" (printf "%s-01" .month) }}</time>
+          <div><h3>{{ if .url }}<a href="{{ .url }}">{{ .title }} <span>↗</span></a>{{ else }}{{ .title }}{{ end }}</h3><p>{{ .text }}</p></div>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section id="cv" class="split resume" aria-labelledby="cvtitle">
+      <h2 id="cvtitle">Curriculum vitae</h2>
+      <div>
+        {{ with $p.cv_pdf }}<a class="subtle" href="{{ . }}">Download CV (PDF) ↗</a>{{ end }}
+        <h3>Education and appointments</h3>
+        {{ range hugo.Data.cv.education }}{{ partial "cv-entry.html" . }}{{ end }}
+        <h3>Selected honors</h3>
+        {{ range hugo.Data.cv.honors }}{{ partial "cv-entry.html" . }}{{ end }}
+      </div>
+    </section>
+
+    <footer id="contact" aria-labelledby="contacttitle" class="split">
+      <h2 id="contacttitle">Contact</h2>
+      <div>
+        <a class="email" href="mailto:{{ $p.email }}">{{ $p.email }} ↗</a>
+        <p>{{ $p.department }}<br>{{ $p.university }}</p>
+        <a class="up" href="#research">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

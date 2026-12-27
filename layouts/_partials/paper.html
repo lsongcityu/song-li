@@ -1,0 +1,7 @@
+<div class="line">
+  <span>{{ .year }}</span>
+  <div>
+    <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }} <span>↗</span></a>{{ else }}{{ .title }}{{ end }}</h3>
+    <p>{{ partial "authors.html" .authors }} · <em>{{ .venue }}</em></p>
+  </div>
+</div>

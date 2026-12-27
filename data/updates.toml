@@ -1,0 +1,15 @@
+# New entries go first. Use YYYY-MM for the month.
+[[updates]]
+month = "2026-07"
+title = "Toronto Robotics Conference"
+text = "Talk and poster presentation in Toronto, Canada."
+
+[[updates]]
+month = "2026-06"
+title = "IEEE International Conference on Robotics and Automation"
+text = "Poster presentation and workshop in Vienna, Austria."
+
+[[updates]]
+month = "2026-05"
+title = "MIE Graduate Research Symposium"
+text = "Poster presentation in Toronto, Canada."

@@ -1,0 +1,24 @@
+# Cover order. Each id points to the matching featured paper.
+[[projects]]
+id = "airtwins"
+name = "AirTwins"
+caption = "Midair separation"
+image = "single.webp"
+alt = "An AirTwins bi-copter in flight at the test facility"
+style = "twin"
+
+[[projects]]
+id = "hopper"
+name = "Hopper"
+caption = "High-payload hopping"
+image = "trail.webp"
+alt = "Successive positions of Hopper as it jumps over a barrier"
+style = "jump"
+
+[[projects]]
+id = "unicore"
+name = "UniCore"
+caption = "Land, water and air"
+image = "uni.webp"
+alt = "UniCore with interchangeable wings, fins and legs"
+style = "wing"

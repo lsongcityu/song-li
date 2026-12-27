@@ -1,0 +1,9 @@
+baseURL = "https://lsongcityu.github.io/song-li/"
+title = "Song Li · Robot locomotion"
+locale = "en"
+disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap", "robotsTXT", "404"]
+[outputs]
+home = ["HTML"]
+[params]
+# Draft mode only discourages indexing. It does not restrict public access.
+noindex = true

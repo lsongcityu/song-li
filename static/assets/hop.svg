@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 148 60" width="148" height="60" fill="none">
+  <title>Two rising hops and a leap into flight</title>
+  <style>
+    @media (max-width: 84px) {
+      path { stroke-width: 2.7 }
+      ellipse { stroke-width: 1.85; opacity: 1 }
+    }
+  </style>
+  <defs>
+    <g id="ripple" stroke="#83d5f7">
+      <ellipse rx="12" ry="4.1" stroke-width="1.35" opacity=".68"/>
+      <ellipse rx="6.8" ry="2.15" stroke-width="1.4"/>
+      <circle r="1.9" fill="#d5f5ff" stroke="none"/>
+    </g>
+  </defs>
+  <use xlink:href="#ripple" x="13" y="50"/>
+  <use xlink:href="#ripple" x="43" y="50"/>
+  <use xlink:href="#ripple" x="86" y="50"/>
+  <path d="M13 50Q27.5 22 43 50Q64.5 -3 86 50Q103 11 141 5" stroke="#e6f6ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15"/>
+  <circle cx="141" cy="5" r="3.5" fill="#8bdcff"/>
+</svg>
