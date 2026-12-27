@@ -9,7 +9,7 @@
   <title>{{ site.Title }}</title>
   <meta name="description" content="{{ $p.intro }}">
   {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v={{ hash.FNV32a (readFile "static/style.css") }}">
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -130,14 +130,7 @@
       </div>
     </section>
 
-    <footer id="contact" aria-labelledby="contacttitle" class="split">
-      <h2 id="contacttitle">Contact</h2>
-      <div>
-        <a class="email" href="mailto:{{ $p.email }}">{{ $p.email }} ↗</a>
-        <p>{{ $p.department }}<br>{{ $p.university }}</p>
-        <a class="up" href="#research">Back to top ↑</a>
-      </div>
-    </footer>
   </main>
+  {{ partial "contact.html" $p }}
 </body>
 </html>
