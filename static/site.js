@@ -2,7 +2,8 @@
   // Native fragment links provide deep links, keyboard access and Back/Forward.
   const header = document.querySelector('header');
   const nav = [...document.querySelectorAll('nav a')];
-  const sections = nav.map(link => document.querySelector(link.hash));
+  const anchors = nav.map(link => link.hash);
+  const sections = anchors.map(anchor => document.querySelector(anchor));
   const hero = document.querySelector('.hero');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   // Rewind the local SVG timeline once per entry, without a download or timer.
@@ -124,7 +125,7 @@
       if (section.getBoundingClientRect().top <= edge + 14) index = i;
     });
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) {
-      const dest = nav.findIndex(a => a.hash === requested);
+      const dest = anchors.indexOf(requested === '#cv' ? '#education' : requested);
       index = dest >= index ? dest : nav.length - 1;
     }
     if (active === index) return;

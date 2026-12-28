@@ -1,6 +1,21 @@
 {{- $p := hugo.Data.profile -}}
+{{- $cv := $p.cv_pdf -}}
+{{- if and hugo.IsServer (not $cv) -}}
+  {{- with resources.Get "cv.pdf" -}}{{- $cv = .RelPermalink -}}{{- end -}}
+{{- end -}}
 {{- $projects := hugo.Data.projects.projects -}}
 {{- $first := index $projects 0 -}}
+{{- $portrait := "assets/song-li.webp" -}}
+{{- $mask := "assets/portrait-mask.webp" -}}
+{{- if hugo.IsServer -}}
+  {{- with resources.Get "portrait/song-li.webp" -}}
+    {{- $photo := . -}}
+    {{- with resources.Get "portrait/silhouette.png" -}}
+      {{- $portrait = $photo.RelPermalink -}}
+      {{- $mask = (.Resize "288x webp q55").RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +25,7 @@
   <meta name="description" content="{{ $p.intro }}">
   {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <link rel="stylesheet" href="style.css?v={{ hash.FNV32a (readFile "static/style.css") }}">
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v={{ hash.FNV32a (readFile "static/site.js") }}"></script>
 </head>
 <body>
   <a class="skip" href="#publications">Skip to publications</a>
@@ -23,8 +38,8 @@
       <nav aria-label="Main">
         <a href="#research" aria-current="location">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
         <a href="#updates">Updates</a>
-        <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -69,11 +84,17 @@
 
     <section class="split" id="publications" aria-labelledby="pubtitle">
       <aside class="profile" aria-label="Academic profile">
-        <div class="profile-body">
-          <h2>Affiliations</h2>
+        <div class="profile-body with-portrait">
+          <div class="portrait" style="--silhouette: url('{{ $mask }}')">
+            <img src="{{ $portrait }}" width="240" height="300" alt="{{ $p.name }}">
+          </div>
           <p><strong>{{ $p.role }}</strong><span class="department">{{ $p.department }}<br></span>{{ $p.university }}</p>
           <p><strong>{{ $p.visiting_role }}</strong>{{ $p.host }}</p>
-          <div class="links"><a href="#cv">View CV ↓</a><a href="mailto:{{ $p.email }}">Email ↗</a></div>
+          <div class="links">
+            {{ with $cv }}
+            <a href="{{ . }}" target="_blank" rel="noopener" title="Open CV in a new tab (PDF)">View CV ↗</a>
+            {{ else }}<a href="#education">View CV ↓</a>{{ end }}
+          </div>
         </div>
         {{ partial "barrier.html" . }}
       </aside>
@@ -107,6 +128,14 @@
       </div>
     </section>
 
+    <section id="education" class="split education" aria-labelledby="cv">
+      {{/* Keep existing #cv bookmarks working. */}}
+      <h2 id="cv">Education</h2>
+      <div>
+        {{ range hugo.Data.cv.education }}{{ partial "cv-entry.html" . }}{{ end }}
+      </div>
+    </section>
+
     <section class="split updates" id="updates" aria-labelledby="newstitle">
       <h2 id="newstitle">Updates</h2>
       <div>
@@ -116,17 +145,6 @@
           <div><h3>{{ if .url }}<a href="{{ .url }}">{{ .title }} <span>↗</span></a>{{ else }}{{ .title }}{{ end }}</h3><p>{{ .text }}</p></div>
         </div>
         {{ end }}
-      </div>
-    </section>
-
-    <section id="cv" class="split resume" aria-labelledby="cvtitle">
-      <h2 id="cvtitle">Curriculum vitae</h2>
-      <div>
-        {{ with $p.cv_pdf }}<a class="subtle" href="{{ . }}">Download CV (PDF) ↗</a>{{ end }}
-        <h3>Education and appointments</h3>
-        {{ range hugo.Data.cv.education }}{{ partial "cv-entry.html" . }}{{ end }}
-        <h3>Selected honors</h3>
-        {{ range hugo.Data.cv.honors }}{{ partial "cv-entry.html" . }}{{ end }}
       </div>
     </section>
 

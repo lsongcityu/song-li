@@ -121,6 +121,15 @@ h1 { font-size: clamp(46px,5.3vw,70px); letter-spacing: -.057em; line-height: 1.
 .split > h2, .profile h2 { font-size: clamp(21px,1.85vw,26px) }
 .split > div { padding: calc(var(--pad) * .85) var(--pad) }
 .profile { background: var(--deep); color: white; display: flex; flex-direction: column; justify-content: space-between }
+.portrait {
+  width: clamp(106px,10.4vw,138px); aspect-ratio: 1; background: #9bb4c9;
+  border-radius: 50%; overflow: hidden; display: grid; place-items: end center
+}
+.portrait img {
+  width: 79%; height: auto;
+  -webkit-mask: var(--silhouette) center / 99% 100% no-repeat;
+  mask: var(--silhouette) center / 99% 100% no-repeat
+}
 .profile p { margin-top: 1.55rem; color: #d4e1ec; font-size: .89rem; line-height: 1.57; text-wrap: pretty }
 .profile strong { display: block; margin-bottom: 5px; font-weight: 550; color: white; font-size: 1rem }
 .links { display: flex; gap: 24px; flex-wrap: wrap; color: #a7dcff; font-size: .93rem; margin-top: 24px; font-weight: 500 }
@@ -157,11 +166,9 @@ details[open] summary { padding-bottom: 1rem }
 .updates > h2 { background: #20374e }
 .updates .line > time { color: #b6e4ff }
 .updates .line p { color: #dbe6f0 }
-.resume > h2 { background: #dce8f3 }
-.resume h3 { margin-bottom: 5px; font-size: 1.23rem; letter-spacing: -.03em }
-.resume h3:not(:first-child) { margin-top: 2.25rem }
-.resume .line { grid-template-columns: 8.4rem 1fr }
-.resume .line h4 { font-size: 1rem; font-weight: 550 }
+.education > h2 { background: #dce8f3 }
+.education .line { grid-template-columns: 8.4rem 1fr }
+.education .line h3 { font-size: 1rem; font-weight: 550 }
 
 /* The contact area spans the viewport like the navigation bar. */
 footer {
@@ -244,17 +251,18 @@ address { font-style: normal; line-height: 1.8; text-wrap: pretty }
   .profile strong { font-size: .87rem; margin-bottom: 4px; line-height: 1.34 }
   .profile h2, .jump-sketch { display: none }
   .links { gap: 21px; font-size: .87rem; grid-column: 1/-1; margin: 0 }
+  .with-portrait { grid-template-columns: auto minmax(0,1fr); gap: 12px clamp(17px,5vw,34px); align-items: center }
+  .with-portrait .portrait { grid-row: 1/4; width: clamp(76px,22vw,112px) }
+  .with-portrait .links { grid-column: 2 }
   .section-head { align-items: center; padding-bottom: 16px }
   .section-head h2 { font-size: clamp(18px,4.6vw,23px) }
   .subtle { font-size: .8rem }
   article { grid-template-columns: 24% 1fr; align-items: start }
   .thumb img { aspect-ratio: 1.31 }
   .thumb { margin-top: 3px }
-  .resume h3 { font-size: 1.09rem }
-  .resume h3:not(:first-child) { margin-top: 1.8rem }
-  .line,.other .line,.resume .line { grid-template-columns: 6.4rem 1fr; gap: 10px }
+  .line,.other .line,.education .line { grid-template-columns: 6.4rem 1fr; gap: 10px }
   .other .line { grid-template-columns: 3rem 1fr }
-  .resume .line > span { font-size: .8rem }
+  .education .line > span { font-size: .8rem }
   .contact-info { grid-template-columns: 1fr; gap: 36px; padding-block: 48px }
   .location { border-left: none; border-top: 1px solid var(--rule); padding: 36px 0 0 }
   .colophon { column-gap: .9em; font-size: .82rem }
@@ -270,8 +278,12 @@ address { font-style: normal; line-height: 1.8; text-wrap: pretty }
   .venue { font-size: .79rem }
   .authors,.result { grid-column: 1/-1; font-size: .857rem; margin: 5px 0 0 }
   .result { font-size: .91rem; margin-top: 1px }
-  .resume .line { display: flex; flex-direction: column; gap: 4px }
+  .education .line { display: flex; flex-direction: column; gap: 4px }
   .updates .line { grid-template-columns: 5.1rem 1fr }
+}
+@media (max-width: 420px) {
+  /* The mark already links to Research. Leave space for the other four links. */
+  nav a[href="#research"] { display: none }
 }
 @media (max-width: 360px) {
   nav { font-size: 11.6px }
